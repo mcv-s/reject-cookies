@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reject Cookies</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <header class="brand">
+    <img src="icons/cookie-128.png" width="44" height="44" alt="">
+    <h1>Reject Cookies</h1>
+  </header>
+  <main>
+    <section class="controls" aria-label="Cookie controls">
+      <label class="setting">
+        <span>
+          <strong>Auto-click</strong>
+          <span class="setting-note" id="auto-note">Reject cookies and check for follow-up prompts.</span>
+        </span>
+        <input id="auto-click" type="checkbox" role="switch" aria-label="Auto-click"
+          aria-describedby="auto-note" disabled>
+      </label>
+      <button id="scan" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4m0 6v4a1 1 0 0 1-1 1h-4m-6 0H5a1 1 0 0 1-1-1v-4M4 12h16"/>
+        </svg>
+        Scan this tab
+      </button>
+      <p id="scan-status" class="notice" role="status" hidden></p>
+      <p id="setting-status" class="notice" role="status" hidden></p>
+    </section>
+    <section class="history" aria-labelledby="history-title">
+      <div class="list-heading">
+        <h2 id="history-title">Visited sites</h2>
+        <button id="trash" type="button" aria-label="Clear visited sites" title="Clear visited sites" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5m4-5v5"/>
+          </svg>
+        </button>
+      </div>
+      <div id="confirm-clear" hidden>
+        <p>Clear the extension’s visited list?</p>
+        <button id="clear" type="button">Clear list</button>
+        <button id="cancel" type="button">Cancel</button>
+      </div>
+      <p id="status" role="status"></p>
+      <ul id="sites" aria-label="Visited sites"></ul>
+    </section>
+  </main>
+</body>
+</html>

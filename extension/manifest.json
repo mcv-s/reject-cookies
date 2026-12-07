@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Reject Cookies",
+  "description": "Dims the page around cookie rejection controls on new sites using local vision.",
+  "version": "0.4.1",
+  "minimum_chrome_version": "116",
+  "permissions": ["offscreen", "storage", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "icons": {
+    "16": "icons/cookie-16.png",
+    "32": "icons/cookie-32.png",
+    "48": "icons/cookie-48.png",
+    "128": "icons/cookie-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Reject Cookies",
+    "default_icon": { "16": "icons/cookie-16.png", "32": "icons/cookie-32.png" }
+  },
+  "content_scripts": [{
+    "matches": ["http://*/*", "https://*/*"],
+    "js": ["consent.js", "content.js"],
+    "run_at": "document_start"
+  }],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self';"
+  }
+}
